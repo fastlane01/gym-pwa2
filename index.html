@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="el">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>Gym PWA</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <meta name="theme-color" content="#0ea5e9">
+  <link rel="apple-touch-icon" href="assets/icons/icon-128.svg">
+  <style>
+:root{
+  --bg:#0b0c10; --card:#111217; --text:#e9e9ea; --muted:#b8b9c0; --accent:#0ea5e9; --good:#10b981; --border:#1d1e25;
+}
+@media (prefers-color-scheme: light){
+  :root{ --bg:#f7f7fb; --card:#ffffff; --text:#111; --muted:#4b5563; --accent:#0ea5e9; --good:#10b981; --border:#e5e7eb; }
+}
+*{box-sizing:border-box}
+html,body{margin:0; padding:0; background:var(--bg); color:var(--text); font-family:system-ui, -apple-system, Segoe UI, Roboto, Inter, Arial; line-height:1.5}
+a{color:var(--accent)}
+.wrap{max-width:980px; margin:auto; padding:clamp(10px, 3vw, 24px)}
+header{position:sticky; top:0; background:color-mix(in srgb, var(--bg) 90%, transparent); backdrop-filter:blur(8px); border-bottom:1px solid var(--border); z-index:10}
+header .inner{display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 0}
+h1{font-size:clamp(18px, 4.5vw, 28px); margin:0}
+.sub{font-size:13px; color:var(--muted)}
+.controls{display:flex; gap:8px; flex-wrap:wrap}
+input[type="search"], select, button{border:1px solid var(--border); background:var(--card); color:var(--text); border-radius:12px; padding:10px 12px; font-size:14px}
+button{cursor:pointer}
+.card{background:var(--card); border:1px solid var(--border); border-radius:16px; padding:14px; margin:14px 0}
+details{border:1px solid var(--border); border-radius:14px; overflow:hidden; background:var(--card); margin:12px 0}
+details>summary{list-style:none; padding:14px; font-weight:700; cursor:pointer; display:flex; align-items:center; justify-content:space-between}
+details[open]>summary{border-bottom:1px solid var(--border)}
+.table-wrap{overflow:auto; border:1px solid var(--border); border-radius:12px}
+table{width:100%; border-collapse:collapse; font-size:14px; min-width:680px}
+th,td{padding:10px 8px; border-bottom:1px dashed var(--border); vertical-align:top}
+th{font-size:12px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); text-align:left}
+.kicker{font-size:12px; color:var(--muted); margin-bottom:6px}
+.badge{display:inline-block; font-size:12px; padding:4px 8px; border-radius:999px; border:1px solid var(--border); color:var(--muted)}
+img.media{width:100%; height:auto; display:block; max-height:420px; object-fit:cover; border-radius:12px}
+.grid{display:grid; grid-template-columns:1fr; gap:12px}
+@media(min-width:720px){ .grid{grid-template-columns:1fr 1fr} }
+.footer{opacity:.8; font-size:12px; color:var(--muted); padding:24px 0 40px}
+</style>
+</head>
+<body>
+  <header>
+    <div class="wrap inner">
+      <div>
+        <h1>🏋️‍♂️ Gym PWA</h1>
+        <div class="sub">Μικρό offline web app με πίνακα προπονήσεων &amp; GIFs</div>
+      </div>
+      <div class="controls">
+        <input id="q" type="search" placeholder="Αναζήτηση άσκησης…" aria-label="Αναζήτηση">
+        <select id="day">
+          <option value="">Όλες οι ημέρες</option>
+          <option>Ημέρα 1</option>
+          <option>Ημέρα 2</option>
+          <option>Ημέρα 3</option>
+          <option>Ημέρα 4</option>
+        </select>
+        <button id="installBtn" hidden>Εγκατάσταση</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="card">
+      <div class="kicker">Πίνακας</div>
+      <div class="table-wrap">
+        <table id="tbl-1">
+          <thead>
+            <tr><th>Ημέρα</th><th>Άσκηση</th><th>Βάρος</th><th>Σετ×Επ.</th><th>Μυϊκή Ομάδα</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Ημέρα 1</td><td>Πιέσεις στήθους επικλινή (DB)</td><td>2×10 kg</td><td>3×10–12</td><td>Στήθος</td></tr>
+<tr><td>Ημέρα 1</td><td>Πιέσεις στήθους μηχάνημα/πάγκος</td><td>15–20 kg</td><td>3×10–12</td><td>Στήθος</td></tr>
+<tr><td>Ημέρα 1</td><td>Ανοίγματα κατακλινή (DB)</td><td>2×8 kg</td><td>3×12–15</td><td>Στήθος</td></tr>
+<tr><td>Ημέρα 1</td><td>Πλάγιες εκτάσεις (DB/Cable)</td><td>6–8 kg</td><td>3×12–15</td><td>Ώμοι</td></tr>
+<tr><td>Ημέρα 1</td><td>Pushdowns (τροχαλία)</td><td>12–15 kg</td><td>3×12</td><td>Τρικέφαλοι</td></tr>
+<tr><td>Ημέρα 1</td><td>Γαλλικές (DB)</td><td>10 kg</td><td>3×12</td><td>Τρικέφαλοι</td></tr>
+<tr><td>Ημέρα 2</td><td>Lat Pulldown</td><td>30–35 kg</td><td>3×8–10</td><td>Πλάτη</td></tr>
+<tr><td>Ημέρα 2</td><td>Κωπηλατική μηχάνημα</td><td>25–30 kg</td><td>3×8–10</td><td>Πλάτη</td></tr>
+<tr><td>Ημέρα 2</td><td>Κωπηλατική (DB)</td><td>10–12 kg</td><td>3×10–12/χέρι</td><td>Πλάτη</td></tr>
+<tr><td>Ημέρα 2</td><td>Face Pull</td><td>10–12 kg</td><td>3×15</td><td>Ώμοι/Πλάτη</td></tr>
+<tr><td>Ημέρα 2</td><td>Κάμψεις δικεφάλων (DB)</td><td>10 kg</td><td>3×10–12</td><td>Δικέφαλοι</td></tr>
+<tr><td>Ημέρα 2</td><td>Hammer Curls</td><td>10 kg</td><td>3×10–12</td><td>Δικέφαλοι</td></tr>
+<tr><td>Ημέρα 3</td><td>Πιέσεις ώμων (DB)</td><td>10–12 kg</td><td>3×8–10</td><td>Ώμοι</td></tr>
+<tr><td>Ημέρα 3</td><td>Πλάγιες εκτάσεις</td><td>6–8 kg</td><td>3×12–15</td><td>Ώμοι</td></tr>
+<tr><td>Ημέρα 3</td><td>External Rotations</td><td>2–5 kg</td><td>3×12–20</td><td>Στροφικό πέταλο</td></tr>
+<tr><td>Ημέρα 3</td><td>Cable Reverse Fly</td><td>8–10 kg</td><td>3×12–15</td><td>Οπίσθιος δελτοειδής</td></tr>
+<tr><td>Ημέρα 3</td><td>Plank</td><td>—</td><td>3×45″</td><td>Core</td></tr>
+<tr><td>Ημέρα 3</td><td>Russian Twists (5–6 kg)</td><td>—</td><td>3×20</td><td>Core</td></tr>
+<tr><td>Ημέρα 3</td><td>Side Plank</td><td>—</td><td>3×30″/πλευρά</td><td>Core</td></tr>
+<tr><td>Ημέρα 4</td><td>Πρέσα ποδιών</td><td>40–50 kg</td><td>3×10–12</td><td>Τετρακέφαλοι</td></tr>
+<tr><td>Ημέρα 4</td><td>Split Squat / Bulgarian</td><td>2×8–10 kg</td><td>3×8–10/πόδι</td><td>Τετρακέφαλοι/Γλουτοί</td></tr>
+<tr><td>Ημέρα 4</td><td>Leg Curl</td><td>15–20 kg</td><td>3×12–15</td><td>Οπίσθιοι</td></tr>
+<tr><td>Ημέρα 4</td><td>RDL (DB)</td><td>2×10–12 kg</td><td>3×8–10</td><td>Οπίσθιοι/Γλουτοί</td></tr>
+<tr><td>Ημέρα 4</td><td>Hip Thrust</td><td>20–25 kg</td><td>3×8–10</td><td>Γλουτοί</td></tr>
+<tr><td>Ημέρα 4</td><td>Cable Kickbacks</td><td>10–12 kg</td><td>3×12/πόδι</td><td>Γλουτοί</td></tr>
+<tr><td>Ημέρα 4</td><td>Γάμπες όρθιος</td><td>25–30 kg</td><td>3×15–20</td><td>Γάμπες</td></tr>
+<tr><td>Ημέρα 4</td><td>Γάμπες καθιστός</td><td>20 kg</td><td>3×15–20</td><td>Γάμπες</td></tr>
+<tr><td>Ημέρα 4</td><td>Mountain Climbers</td><td>—</td><td>3×20/πόδι</td><td>Τελείωμα</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <details open>
+      <summary>🔹 Εικόνες &amp; GIFs από το έγγραφο <span class="badge">28 αρχεία</span></summary>
+      <div class="grid">
+        <figure class="card"><img class="media" src="assets/media/image1.gif" alt="image1.gif"><figcaption class="kicker">image1.gif</figcaption></figure>
+<figure class="card"><img class="media" src="assets/media/image10.gif" alt="image10.gif"><figcaption class="kicker">image10.gif</figcaption></figure>
+<figure class="card"><img class="media" src="assets/media/image11.gif" alt="image11.gif"><figcaption class="kicker">image11.gif</figcaption></figure>
+<figure class="card"><img class="media" src="assets/media/image12.gif" alt="image12.gif"><figcaption class="kicker">image12.gif</figcaption></figure>
+<figure class="card"><img class="media" src="assets/media/image13.gif" alt="image13.gif"><figcaption class="kicker">image13.gif</figcaption></figure>
+<figure class="card"><img class="media" src="assets/media/image14.gif" alt="image14.gif"><figcaption class="kicker">image14.gif</figcaption></figure>
+<figure class="card"><img class="media" src="assets/media/image15.gif" alt="image15.gif"><figcaption class="kicker">image15.gif</figcaption></figure>
+<figure class="card"><img class="media" src="assets/media/image16.gif" alt="image16.gif"><figcaption class="kicker">image16.gif</figcaption></figure>
+<figure class="card"><img class="media" src="assets/media/image17.gif" alt="image17.gif"><figcaption class="kicker">image17.gif</figcaption></figure>
+<figure class="card"><img class="media" src="assets/media/image18.gif" alt="image18.gif"><figcaption class="kicker">image18.gif</figcaption></figure>
+<figure class="card"><img class="media" src="assets/media/image19.gif" alt="image19.gif"><figcaption class="kicker">image19.gif</figcaption></figure>
+<figure class="card"><img class="media" src="assets/media/image2.gif" alt="image2.gif"><figcaption class="kicker">image2.gif</figcaption></figure>
+<figure class="card"><img class="media" src="assets/media/image20.gif" alt="image20.gif"><figcaption class="kicker">image20.gif</figcaption></figure>
+<figure class="card"><img class="media" src="assets/media/image21.gif" alt="image21.gif"><figcaption class="kicker">image21.gif</figcaption></figure>
+<figure class="card"><img class="media" src="assets/media/image22.gif" alt="image22.gif"><figcaption class="kicker">image22.gif</figcaption></figure>
+<figure class="card"><img class="media" src="assets/media/image23.gif" alt="image23.gif"><figcaption class="kicker">image23.gif</figcaption></figure>
+<figure class="card"><img class="media" src="assets/media/image24.gif" alt="image24.gif"><figcaption class="kicker">image24.gif</figcaption></figure>
+<figure class="card"><img class="media" src="assets/media/image25.png" alt="image25.png"><figcaption class="kicker">image25.png</figcaption></figure>
+<figure class="card"><img class="media" src="assets/media/image26.gif" alt="image26.gif"><figcaption class="kicker">image26.gif</figcaption></figure>
+<figure class="card"><img class="media" src="assets/media/image27.gif" alt="image27.gif"><figcaption class="kicker">image27.gif</figcaption></figure>
+<figure class="card"><img class="media" src="assets/media/image28.png" alt="image28.png"><figcaption class="kicker">image28.png</figcaption></figure>
+<figure class="card"><img class="media" src="assets/media/image3.gif" alt="image3.gif"><figcaption class="kicker">image3.gif</figcaption></figure>
+<figure class="card"><img class="media" src="assets/media/image4.gif" alt="image4.gif"><figcaption class="kicker">image4.gif</figcaption></figure>
+<figure class="card"><img class="media" src="assets/media/image5.gif" alt="image5.gif"><figcaption class="kicker">image5.gif</figcaption></figure>
+<figure class="card"><img class="media" src="assets/media/image6.gif" alt="image6.gif"><figcaption class="kicker">image6.gif</figcaption></figure>
+<figure class="card"><img class="media" src="assets/media/image7.gif" alt="image7.gif"><figcaption class="kicker">image7.gif</figcaption></figure>
+<figure class="card"><img class="media" src="assets/media/image8.gif" alt="image8.gif"><figcaption class="kicker">image8.gif</figcaption></figure>
+<figure class="card"><img class="media" src="assets/media/image9.gif" alt="image9.gif"><figcaption class="kicker">image9.gif</figcaption></figure>
+      </div>
+    </details>
+
+    <details>
+      <summary>🔹 Οδηγίες Προόδου</summary>
+      <div class="card">
+        <ul>
+          <li>Δούλεψε στο εύρος επαναλήψεων (8–12 / 12–15).</li>
+          <li>Όταν «κλειδώσεις» το πάνω όριο 2 φορές, αύξησε ελάχιστα τα κιλά.</li>
+          <li>Διαλείμματα: 2–3′ βασικές σύνθετες, 60–90″ απομονωτικές.</li>
+        </ul>
+      </div>
+    </details>
+
+    <div class="footer">Έκδοση 2025-09-26 • Offline-first (PWA). Πρόσθεσέ το στην αρχική οθόνη.</div>
+  </main>
+
+  <script type="module" src="./pwa.js"></script>
+</body>
+</html>
